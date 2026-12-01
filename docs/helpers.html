@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module helpers</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">helpers</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/helpers.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/helpers.py</a></td></tr></table>
+    <p><span class="code">Some&nbsp;helper&nbsp;functions&nbsp;for&nbsp;project&nbsp;1.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="csv.html">csv</a><br>
+</td><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-create_csv_submission"><strong>create_csv_submission</strong></a>(ids, y_pred, name)</dt><dd><span class="code">This&nbsp;function&nbsp;creates&nbsp;a&nbsp;csv&nbsp;file&nbsp;named&nbsp;'name'&nbsp;in&nbsp;the&nbsp;format&nbsp;required&nbsp;for&nbsp;a&nbsp;submission&nbsp;in&nbsp;Kaggle&nbsp;or&nbsp;AIcrowd.<br>
+The&nbsp;file&nbsp;will&nbsp;contain&nbsp;two&nbsp;columns&nbsp;the&nbsp;first&nbsp;with&nbsp;'ids'&nbsp;and&nbsp;the&nbsp;second&nbsp;with&nbsp;'y_pred'.<br>
+y_pred&nbsp;must&nbsp;be&nbsp;a&nbsp;list&nbsp;or&nbsp;np.array&nbsp;of&nbsp;1&nbsp;and&nbsp;-1&nbsp;otherwise&nbsp;the&nbsp;function&nbsp;will&nbsp;raise&nbsp;a&nbsp;ValueError.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;ids&nbsp;(list,np.array):&nbsp;indices<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y_pred&nbsp;(list,np.array):&nbsp;predictions&nbsp;on&nbsp;data&nbsp;correspondent&nbsp;to&nbsp;indices<br>
+&nbsp;&nbsp;&nbsp;&nbsp;name&nbsp;(str):&nbsp;name&nbsp;of&nbsp;the&nbsp;file&nbsp;to&nbsp;be&nbsp;created</span></dd></dl>
+ <dl><dt><a name="-load_csv_data"><strong>load_csv_data</strong></a>(data_path, sub_sample=False)</dt><dd><span class="code">This&nbsp;function&nbsp;loads&nbsp;the&nbsp;data&nbsp;and&nbsp;returns&nbsp;the&nbsp;respectinve&nbsp;numpy&nbsp;arrays.<br>
+Remember&nbsp;to&nbsp;put&nbsp;the&nbsp;3&nbsp;files&nbsp;in&nbsp;the&nbsp;same&nbsp;folder&nbsp;and&nbsp;to&nbsp;not&nbsp;change&nbsp;the&nbsp;names&nbsp;of&nbsp;the&nbsp;files.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;data_path&nbsp;(str):&nbsp;datafolder&nbsp;path<br>
+&nbsp;&nbsp;&nbsp;&nbsp;sub_sample&nbsp;(bool,&nbsp;optional):&nbsp;If&nbsp;True&nbsp;the&nbsp;data&nbsp;will&nbsp;be&nbsp;subsempled.&nbsp;Default&nbsp;to&nbsp;False.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;x_train&nbsp;(np.array):&nbsp;training&nbsp;data<br>
+&nbsp;&nbsp;&nbsp;&nbsp;x_test&nbsp;(np.array):&nbsp;test&nbsp;data<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y_train&nbsp;(np.array):&nbsp;labels&nbsp;for&nbsp;training&nbsp;data&nbsp;in&nbsp;format&nbsp;(-1,1)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;train_ids&nbsp;(np.array):&nbsp;ids&nbsp;of&nbsp;training&nbsp;data<br>
+&nbsp;&nbsp;&nbsp;&nbsp;test_ids&nbsp;(np.array):&nbsp;ids&nbsp;of&nbsp;test&nbsp;data</span></dd></dl>
+</td></tr></table>
+</body></html>

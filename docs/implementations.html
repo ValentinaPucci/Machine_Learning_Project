@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module implementations</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">implementations</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/implementations.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/implementations.py</a></td></tr></table>
+    <p><span class="code">Implementation&nbsp;of&nbsp;the&nbsp;functions&nbsp;required&nbsp;for&nbsp;the&nbsp;project.<br>
+Functions&nbsp;implemented:<br>
+-&nbsp;Mean&nbsp;Squared&nbsp;Error&nbsp;(MSE)&nbsp;Gradient&nbsp;Descent&nbsp;(GD)<br>
+-&nbsp;Mean&nbsp;Squared&nbsp;Error&nbsp;(MSE)&nbsp;Stochastic&nbsp;Gradient&nbsp;Descent&nbsp;(SGD)<br>
+-&nbsp;Least&nbsp;Squares<br>
+-&nbsp;Ridge&nbsp;Regression<br>
+-&nbsp;Logistic&nbsp;Regression<br>
+-&nbsp;Regularized&nbsp;Logistic&nbsp;Regression</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-batch_iter"><strong>batch_iter</strong></a>(y, tx, batch_size=1, num_batches=1, shuffle=True)</dt><dd><span class="code">Generate&nbsp;a&nbsp;minibatch&nbsp;iterator&nbsp;for&nbsp;a&nbsp;dataset.<br>
+Takes&nbsp;as&nbsp;input&nbsp;two&nbsp;iterables&nbsp;(here&nbsp;the&nbsp;output&nbsp;desired&nbsp;values&nbsp;'y'&nbsp;and&nbsp;the&nbsp;input&nbsp;data&nbsp;'tx')<br>
+Outputs&nbsp;an&nbsp;iterator&nbsp;which&nbsp;gives&nbsp;mini-batches&nbsp;of&nbsp;`batch_size`&nbsp;matching&nbsp;elements&nbsp;from&nbsp;`y`&nbsp;and&nbsp;`tx`.<br>
+Data&nbsp;can&nbsp;be&nbsp;randomly&nbsp;shuffled&nbsp;to&nbsp;avoid&nbsp;ordering&nbsp;in&nbsp;the&nbsp;original&nbsp;data&nbsp;messing&nbsp;with&nbsp;the&nbsp;randomness&nbsp;of&nbsp;the&nbsp;minibatches.<br>
+&nbsp;<br>
+Example:<br>
+&nbsp;<br>
+&nbsp;Number&nbsp;of&nbsp;batches&nbsp;=&nbsp;9<br>
+&nbsp;<br>
+&nbsp;Batch&nbsp;size&nbsp;=&nbsp;7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Remainder&nbsp;=&nbsp;3<br>
+&nbsp;v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;v&nbsp;v<br>
+|-------|-------|-------|-------|-------|-------|---|<br>
+&nbsp;&nbsp;&nbsp;&nbsp;0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;7&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;14&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;21&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;28&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;35&nbsp;&nbsp;&nbsp;max&nbsp;batches&nbsp;=&nbsp;6<br>
+&nbsp;<br>
+If&nbsp;shuffle&nbsp;is&nbsp;False,&nbsp;the&nbsp;returned&nbsp;batches&nbsp;are&nbsp;the&nbsp;ones&nbsp;started&nbsp;from&nbsp;the&nbsp;indexes:<br>
+0,&nbsp;7,&nbsp;14,&nbsp;21,&nbsp;28,&nbsp;35,&nbsp;0,&nbsp;7,&nbsp;14<br>
+&nbsp;<br>
+If&nbsp;shuffle&nbsp;is&nbsp;True,&nbsp;the&nbsp;returned&nbsp;batches&nbsp;start&nbsp;in:<br>
+7,&nbsp;28,&nbsp;14,&nbsp;35,&nbsp;14,&nbsp;0,&nbsp;21,&nbsp;28,&nbsp;7<br>
+&nbsp;<br>
+To&nbsp;prevent&nbsp;the&nbsp;remainder&nbsp;datapoints&nbsp;from&nbsp;ever&nbsp;being&nbsp;taken&nbsp;into&nbsp;account,&nbsp;each&nbsp;of&nbsp;the&nbsp;shuffled&nbsp;indexes&nbsp;is&nbsp;added&nbsp;a&nbsp;random&nbsp;amount<br>
+8,&nbsp;28,&nbsp;16,&nbsp;38,&nbsp;14,&nbsp;0,&nbsp;22,&nbsp;28,&nbsp;9<br>
+&nbsp;<br>
+This&nbsp;way&nbsp;batches&nbsp;might&nbsp;overlap,&nbsp;but&nbsp;the&nbsp;returned&nbsp;batches&nbsp;are&nbsp;slightly&nbsp;more&nbsp;representative.<br>
+&nbsp;<br>
+Disclaimer:&nbsp;To&nbsp;keep&nbsp;this&nbsp;function&nbsp;simple,&nbsp;individual&nbsp;datapoints&nbsp;are&nbsp;not&nbsp;shuffled.&nbsp;For&nbsp;a&nbsp;more&nbsp;random&nbsp;result&nbsp;consider&nbsp;using&nbsp;a&nbsp;batch_size&nbsp;of&nbsp;1.<br>
+&nbsp;<br>
+Example&nbsp;of&nbsp;use&nbsp;:<br>
+for&nbsp;minibatch_y,&nbsp;minibatch_tx&nbsp;in&nbsp;<a href="#-batch_iter">batch_iter</a>(y,&nbsp;tx,&nbsp;32):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;DO-SOMETHING&gt;</span></dd></dl>
+ <dl><dt><a name="-compute_gradient_log"><strong>compute_gradient_log</strong></a>(y, tx, w)</dt><dd><span class="code">Computes&nbsp;the&nbsp;gradient&nbsp;at&nbsp;w&nbsp;for&nbsp;logistic&nbsp;regression.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(D,&nbsp;).&nbsp;The&nbsp;vector&nbsp;of&nbsp;model&nbsp;parameters.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;An&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,&nbsp;)&nbsp;(same&nbsp;shape&nbsp;as&nbsp;w),&nbsp;containing&nbsp;the&nbsp;gradient&nbsp;of&nbsp;the&nbsp;loss&nbsp;at&nbsp;w.</span></dd></dl>
+ <dl><dt><a name="-compute_gradient_log_reg"><strong>compute_gradient_log_reg</strong></a>(y, tx, w, lambda_)</dt><dd><span class="code">Compute&nbsp;the&nbsp;gradient&nbsp;of&nbsp;the&nbsp;logistic&nbsp;loss&nbsp;with&nbsp;L2&nbsp;regularization.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(N,)&nbsp;with&nbsp;the&nbsp;true&nbsp;labels.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(N,&nbsp;D)&nbsp;with&nbsp;the&nbsp;feature&nbsp;vectors.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;with&nbsp;the&nbsp;current&nbsp;weights.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;lambda_:&nbsp;scalar&nbsp;for&nbsp;regularization&nbsp;strength.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gradient:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;representing&nbsp;the&nbsp;gradient.</span></dd></dl>
+ <dl><dt><a name="-compute_gradient_mse"><strong>compute_gradient_mse</strong></a>(y, tx, w)</dt><dd><span class="code">Computes&nbsp;the&nbsp;gradient&nbsp;at&nbsp;w&nbsp;for&nbsp;MSE.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(D,&nbsp;).&nbsp;The&nbsp;vector&nbsp;of&nbsp;model&nbsp;parameters.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;An&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,&nbsp;)&nbsp;(same&nbsp;shape&nbsp;as&nbsp;w),&nbsp;containing&nbsp;the&nbsp;gradient&nbsp;of&nbsp;the&nbsp;loss&nbsp;at&nbsp;w.</span></dd></dl>
+ <dl><dt><a name="-compute_loss_log"><strong>compute_loss_log</strong></a>(y, tx, w)</dt><dd><span class="code">Calculate&nbsp;the&nbsp;loss&nbsp;of&nbsp;logistic&nbsp;regression&nbsp;without&nbsp;the&nbsp;penalty&nbsp;term.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(D,).&nbsp;The&nbsp;vector&nbsp;of&nbsp;model&nbsp;parameters.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;The&nbsp;value&nbsp;of&nbsp;the&nbsp;loss&nbsp;(a&nbsp;scalar),&nbsp;corresponding&nbsp;to&nbsp;the&nbsp;input&nbsp;parameters&nbsp;w.</span></dd></dl>
+ <dl><dt><a name="-compute_loss_mse"><strong>compute_loss_mse</strong></a>(y, tx, w)</dt><dd><span class="code">Calculate&nbsp;the&nbsp;loss&nbsp;for&nbsp;MSE.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(D,).&nbsp;The&nbsp;vector&nbsp;of&nbsp;model&nbsp;parameters.<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;value&nbsp;of&nbsp;the&nbsp;loss&nbsp;(a&nbsp;scalar),&nbsp;corresponding&nbsp;to&nbsp;the&nbsp;input&nbsp;parameters&nbsp;w.</span></dd></dl>
+ <dl><dt><a name="-least_squares"><strong>least_squares</strong></a>(y, tx)</dt><dd><span class="code">Least&nbsp;squares&nbsp;Algorithm.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;containing&nbsp;optimal&nbsp;s&nbsp;according&nbsp;to&nbsp;least&nbsp;squares&nbsp;method<br>
+&nbsp;&nbsp;&nbsp;&nbsp;loss:&nbsp;scalar&nbsp;representing&nbsp;error&nbsp;of&nbsp;algorithm</span></dd></dl>
+ <dl><dt><a name="-logistic_regression"><strong>logistic_regression</strong></a>(y, tx, initial_w, max_iters, gamma)</dt><dd><span class="code">Logistic&nbsp;regression&nbsp;algorithm.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;initial_w&nbsp;:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_iters:&nbsp;scalar<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gamma:&nbsp;scalar,&nbsp;step&nbsp;size<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;optimal&nbsp;weight&nbsp;corresponding&nbsp;to&nbsp;logistic&nbsp;regression<br>
+&nbsp;&nbsp;&nbsp;&nbsp;loss:&nbsp;scalar,&nbsp;loss&nbsp;value</span></dd></dl>
+ <dl><dt><a name="-mean_squared_error_gd"><strong>mean_squared_error_gd</strong></a>(y, tx, initial_w, max_iters, gamma)</dt><dd><span class="code">The&nbsp;Gradient&nbsp;Descent&nbsp;(GD)&nbsp;algorithm.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;initial_w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(D,&nbsp;).&nbsp;The&nbsp;initial&nbsp;guess&nbsp;(or&nbsp;the&nbsp;initialization)&nbsp;for&nbsp;the&nbsp;model&nbsp;parameters<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_iters:&nbsp;a&nbsp;scalar&nbsp;denoting&nbsp;the&nbsp;total&nbsp;number&nbsp;of&nbsp;iterations&nbsp;of&nbsp;SGD<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gamma:&nbsp;a&nbsp;scalar&nbsp;denoting&nbsp;the&nbsp;stepsize<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;np&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;,&nbsp;last&nbsp;weight&nbsp;learned&nbsp;by&nbsp;the&nbsp;model<br>
+&nbsp;&nbsp;&nbsp;&nbsp;loss:&nbsp;scalar,&nbsp;loss&nbsp;of&nbsp;last&nbsp;iteration</span></dd></dl>
+ <dl><dt><a name="-mean_squared_error_sgd"><strong>mean_squared_error_sgd</strong></a>(y, tx, initial_w, max_iters, gamma)</dt><dd><span class="code">The&nbsp;Stochastic&nbsp;Gradient&nbsp;Descent&nbsp;algorithm&nbsp;(SGD).<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;initial_w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(D,&nbsp;).&nbsp;The&nbsp;initial&nbsp;guess&nbsp;(or&nbsp;the&nbsp;initialization)&nbsp;for&nbsp;the&nbsp;model&nbsp;parameters<br>
+&nbsp;&nbsp;&nbsp;&nbsp;batch_size:&nbsp;a&nbsp;scalar&nbsp;denoting&nbsp;the&nbsp;number&nbsp;of&nbsp;data&nbsp;points&nbsp;in&nbsp;a&nbsp;mini-batch&nbsp;used&nbsp;for&nbsp;computing&nbsp;the&nbsp;stochastic&nbsp;gradient<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_iters:&nbsp;a&nbsp;scalar&nbsp;denoting&nbsp;the&nbsp;total&nbsp;number&nbsp;of&nbsp;iterations&nbsp;of&nbsp;SGD<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gamma:&nbsp;a&nbsp;scalar&nbsp;denoting&nbsp;the&nbsp;stepsize<br>
+&nbsp;<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;np&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;last&nbsp;weight&nbsp;learned&nbsp;by&nbsp;the&nbsp;model<br>
+&nbsp;&nbsp;&nbsp;&nbsp;loss:&nbsp;scalar,&nbsp;loss&nbsp;of&nbsp;last&nbsp;iteration</span></dd></dl>
+ <dl><dt><a name="-reg_logistic_regression"><strong>reg_logistic_regression</strong></a>(y, tx, lambda_, initial_w, max_iters, gamma)</dt><dd><span class="code">Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;lambda_:&nbsp;scalar<br>
+&nbsp;&nbsp;&nbsp;&nbsp;initial_w&nbsp;:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_iters:&nbsp;scalar<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gamma:&nbsp;scalar,&nbsp;step&nbsp;size<br>
+&nbsp;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;optimal&nbsp;weight&nbsp;according&nbsp;ridge&nbsp;regression<br>
+&nbsp;&nbsp;&nbsp;&nbsp;loss:&nbsp;scalar,&nbsp;loss&nbsp;value</span></dd></dl>
+ <dl><dt><a name="-ridge_regression"><strong>ridge_regression</strong></a>(y, tx, lambda_=1e-06)</dt><dd><span class="code">Ridge&nbsp;regression.<br>
+&nbsp;<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,&nbsp;)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape=(N,D)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;lambda_&nbsp;:&nbsp;scalar,&nbsp;regularizing&nbsp;parameter&nbsp;by&nbsp;which&nbsp;eigenvalues&nbsp;will&nbsp;be&nbsp;lifted<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;numpy&nbsp;array&nbsp;of&nbsp;shape&nbsp;(D,)&nbsp;optimal&nbsp;weight&nbsp;according&nbsp;ridge&nbsp;regression<br>
+&nbsp;&nbsp;&nbsp;&nbsp;loss:&nbsp;scalar,&nbsp;loss&nbsp;value</span></dd></dl>
+ <dl><dt><a name="-sigmoid"><strong>sigmoid</strong></a>(x)</dt><dd><span class="code">Logistic&nbsp;function<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;x:&nbsp;numpy&nbsp;array<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;s:&nbsp;logistic&nbsp;function&nbsp;of&nbsp;x</span></dd></dl>
+</td></tr></table>
+</body></html>

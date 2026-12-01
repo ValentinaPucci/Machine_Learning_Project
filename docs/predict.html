@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module predict</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">predict</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/predict.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/predict.py</a></td></tr></table>
+    <p><span class="code">Predicts&nbsp;the&nbsp;labels&nbsp;of&nbsp;the&nbsp;test&nbsp;dataset&nbsp;using&nbsp;the&nbsp;best&nbsp;model&nbsp;found&nbsp;in&nbsp;cross&nbsp;validation.</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-log_log"><strong>log_log</strong></a>()</dt><dd><span class="code">Logistic&nbsp;regression&nbsp;model,&nbsp;repeated&nbsp;on&nbsp;the&nbsp;training&nbsp;data&nbsp;that&nbsp;the&nbsp;model&nbsp;is&nbsp;not&nbsp;confident&nbsp;about</span></dd></dl>
+ <dl><dt><a name="-logistic"><strong>logistic</strong></a>()</dt><dd><span class="code">Logistic&nbsp;regression&nbsp;model</span></dd></dl>
+ <dl><dt><a name="-predict"><strong>predict</strong></a>(X_train, y_train, X_test, test_ids, model: models.model.Model)</dt><dd><span class="code">Predict&nbsp;the&nbsp;labels&nbsp;of&nbsp;test&nbsp;dataset&nbsp;using&nbsp;the&nbsp;model<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;X_train:&nbsp;numpy&nbsp;array,&nbsp;training&nbsp;dataset<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y_train:&nbsp;numpy&nbsp;array,&nbsp;training&nbsp;labels<br>
+&nbsp;&nbsp;&nbsp;&nbsp;X_test:&nbsp;numpy&nbsp;array,&nbsp;test&nbsp;dataset<br>
+&nbsp;&nbsp;&nbsp;&nbsp;test_ids:&nbsp;numpy&nbsp;array,&nbsp;test&nbsp;dataset&nbsp;ids<br>
+&nbsp;&nbsp;&nbsp;&nbsp;model:&nbsp;Model,&nbsp;model&nbsp;to&nbsp;predict&nbsp;the&nbsp;labels<br>
+Return:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y_pred_name:&nbsp;str,&nbsp;name&nbsp;of&nbsp;the&nbsp;file&nbsp;containing&nbsp;the&nbsp;predicted&nbsp;labels<br>
+Saves:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;Predictions&nbsp;with&nbsp;paired&nbsp;ID</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>X_TEST_PATH</strong> = 'x_test.csv'<br>
+<strong>X_TRAIN_PATH</strong> = 'x_train.csv'<br>
+<strong>Y_TRAIN_PATH</strong> = 'y_train.csv'</td></tr></table>
+</body></html>

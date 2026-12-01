@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module validate</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">validate</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/validate.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/validate.py</a></td></tr></table>
+    <p><span class="code">Validate&nbsp;models</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+<a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+<a href="sys.html">sys</a><br>
+</td><td class="multicolumn"><a href="time.html">time</a><br>
+<a href="traceback.html">traceback</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor index-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Classes</strong></td></tr>
+    
+<tr><td class="decor index-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl>
+<dt class="heading-text"><a href="builtins.html#object">builtins.object</a>
+</dt><dd>
+<dl>
+<dt class="heading-text"><a href="validate.html#ModelEval">ModelEval</a>
+</dt><dt class="heading-text"><a href="validate.html#Result">Result</a>
+</dt></dl>
+</dd>
+</dl>
+ <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="ModelEval">class <strong>ModelEval</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#ModelEval">ModelEval</a>(m:&nbsp;models.model.Model,&nbsp;results=[&amp;lt;class&nbsp;'validate.<a href="#Result">Result</a>'&amp;gt;])<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="ModelEval-__init__"><strong>__init__</strong></a>(self, m: models.model.Model, results=[&lt;class 'validate.Result'&gt;])</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="ModelEval-__str__"><strong>__str__</strong></a>(self)</dt><dd><span class="code">Return&nbsp;str(self).</span></dd></dl>
+
+<dl><dt><a name="ModelEval-json"><strong>json</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table> <p>
+<table class="section">
+<tr class="decor title-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><a name="Result">class <strong>Result</strong></a>(<a href="builtins.html#object">builtins.object</a>)</td></tr>
+    
+<tr><td class="decor title-decor" rowspan=2><span class="code">&nbsp;&nbsp;&nbsp;</span></td>
+<td class="decor title-decor" colspan=2><span class="code"><a href="#Result">Result</a>(model,&nbsp;train_losses,&nbsp;test_losses,&nbsp;y_pred,&nbsp;y_true)<br>
+&nbsp;<br>
+<br>&nbsp;</span></td></tr>
+<tr><td>&nbsp;</td>
+<td class="singlecolumn">Methods defined here:<br>
+<dl><dt><a name="Result-__init__"><strong>__init__</strong></a>(self, model, train_losses, test_losses, y_pred, y_true)</dt><dd><span class="code">Initialize&nbsp;self.&nbsp;&nbsp;See&nbsp;help(type(self))&nbsp;for&nbsp;accurate&nbsp;signature.</span></dd></dl>
+
+<dl><dt><a name="Result-metrics"><strong>metrics</strong></a>(self)</dt></dl>
+
+<hr>
+Data descriptors defined here:<br>
+<dl><dt><strong>__dict__</strong></dt>
+<dd><span class="code">dictionary&nbsp;for&nbsp;instance&nbsp;variables</span></dd>
+</dl>
+<dl><dt><strong>__weakref__</strong></dt>
+<dd><span class="code">list&nbsp;of&nbsp;weak&nbsp;references&nbsp;to&nbsp;the&nbsp;object</span></dd>
+</dl>
+</td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-avg_resampling_info"><strong>avg_resampling_info</strong></a>(resamp_infos)</dt><dd><span class="code">Args:&nbsp;&nbsp;<br>
+resamp_infos:&nbsp;list<br>
+Return:&nbsp;<br>
+dict</span></dd></dl>
+ <dl><dt><a name="-cross_validation"><strong>cross_validation</strong></a>(models: [&lt;class 'models.model.Model'&gt;], X, y, strategy)</dt><dd><span class="code">#&nbsp;<a href="https://scikit-learn.org/stable/modules/cross_validation.html">https://scikit-learn.org/stable/modules/cross_validation.html</a></span></dd></dl>
+ <dl><dt><a name="-eval_model"><strong>eval_model</strong></a>(m: models.model.Model, X, y, split_idxs, resampling_method: augmentation.Resample)</dt><dd><span class="code">Args:<br>
+m:&nbsp;Model<br>
+X:&nbsp;np.array<br>
+y:&nbsp;np.array<br>
+split_idxs:&nbsp;list<br>
+resampling_method:&nbsp;Resample<br>
+&nbsp;<br>
+Returns:<br>
+<a href="#ModelEval">ModelEval</a>:&nbsp;tuple(<a href="#ModelEval">ModelEval</a>,&nbsp;dict)</span></dd></dl>
+ <dl><dt><a name="-fun_validate"><strong>fun_validate</strong></a>(X_path, y_path, n_iter=300)</dt><dd><span class="code">Main&nbsp;function&nbsp;to&nbsp;validate&nbsp;models<br>
+Args:<br>
+X_path:&nbsp;str<br>
+y_path:&nbsp;str<br>
+n_iter:&nbsp;int<br>
+&nbsp;<br>
+Returns:<br>
+None</span></dd></dl>
+ <dl><dt><a name="-get_attr"><strong>get_attr</strong></a>(obj, attr)</dt></dl>
+ <dl><dt><a name="-loss"><strong>loss</strong></a>(y_pred, y_test)</dt><dd><span class="code">Args:<br>
+y_pred:&nbsp;np.array<br>
+y_test:&nbsp;np.array<br>
+&nbsp;<br>
+Return:<br>
+loss</span></dd></dl>
+ <dl><dt><a name="-partition_dataset"><strong>partition_dataset</strong></a>(X, y, strategy=('k-fold', 3))</dt><dd><span class="code">Split&nbsp;data&nbsp;set&nbsp;in&nbsp;partition&nbsp;for&nbsp;x-validation</span></dd></dl>
+ <dl><dt><a name="-prepare_LOO"><strong>prepare_LOO</strong></a>(sample)</dt><dd><span class="code">#&nbsp;<a href="https://www.baeldung.com/cs/cross-validation-k-fold-loo#leave-one-out-cross-validation">https://www.baeldung.com/cs/cross-validation-k-fold-loo#leave-one-out-cross-validation</a><br>
+#&nbsp;unrealistic&nbsp;on&nbsp;big&nbsp;datasets</span></dd></dl>
+ <dl><dt><a name="-prepare_kfold"><strong>prepare_kfold</strong></a>(n_samples, k=5)</dt></dl>
+ <dl><dt><a name="-prepare_ratio"><strong>prepare_ratio</strong></a>(n_samples, ratio=0.8)</dt></dl>
+ <dl><dt><a name="-process_fold"><strong>process_fold</strong></a>(m: models.model.Model, X_train, y_train, X_test, y_test)</dt><dd><span class="code">Args:<br>
+m:&nbsp;Model<br>
+X_train:&nbsp;np.array<br>
+y_train:&nbsp;np.array<br>
+X_test:&nbsp;np.array<br>
+y_test:&nbsp;np.array<br>
+&nbsp;<br>
+Returns:<br>
+<a href="#Result">Result</a>&nbsp;class</span></dd></dl>
+ <dl><dt><a name="-validate_model"><strong>validate_model</strong></a>(model_constructor, X, y, params, strategy, resampling_method=&lt;augmentation.ResampleNone object at 0x74bc3ffff710&gt;)</dt><dd><span class="code">Args:<br>
+model_constructor:&nbsp;Model<br>
+X:&nbsp;np.array<br>
+y:&nbsp;np.array<br>
+params:&nbsp;dict<br>
+strategy:&nbsp;tuple<br>
+resampling_method:&nbsp;Resample<br>
+&nbsp;<br>
+returns:<br>
+<a href="#ModelEval">ModelEval</a>:&nbsp;tuple(<a href="#ModelEval">ModelEval</a>,&nbsp;dict)</span></dd></dl>
+ <dl><dt><a name="-validate_models"><strong>validate_models</strong></a>(models, X, y, strategies=[('k-fold', 3)])</dt></dl>
+ <dl><dt><a name="-validate_models_grid"><strong>validate_models_grid</strong></a>(models, param_grids, X, y, strategies=[('k-fold', 5)], resampling_methods: [&lt;class 'augmentation.Resample'&gt;] = [&lt;augmentation.ResampleNone object at 0x74bc3e772270&gt;])</dt><dd><span class="code">Args:<br>
+models:&nbsp;dict<br>
+param_grids:&nbsp;dict<br>
+X:&nbsp;np.array<br>
+y:&nbsp;np.array<br>
+strategies:&nbsp;list<br>
+resampling_methods:&nbsp;list<br>
+&nbsp;<br>
+Returns:<br>
+results:&nbsp;dict</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>n_poly</strong> = 3<br>
+<strong>vget_attr</strong> = &lt;numpy.vectorize object&gt;</td></tr></table>
+</body></html>

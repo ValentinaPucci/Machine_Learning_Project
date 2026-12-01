@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module preprocessing</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">preprocessing</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/preprocessing.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/preprocessing.py</a></td></tr></table>
+    <p><span class="code">Preprocessing&nbsp;of&nbsp;the&nbsp;dataset</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="json.html">json</a><br>
+</td><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="posixpath.html">posixpath</a><br>
+</td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-feature_description"><strong>feature_description</strong></a>(feature)</dt><dd><span class="code">Returns&nbsp;feature&nbsp;description</span></dd></dl>
+ <dl><dt><a name="-one_hot_array"><strong>one_hot_array</strong></a>(array, array2)</dt><dd><span class="code">One&nbsp;hot&nbsp;encoding,&nbsp;for&nbsp;two&nbsp;arrays<br>
+Args:<br>
+array:&nbsp;np.array<br>
+array2:&nbsp;np.array,&nbsp;to&nbsp;be&nbsp;encoded&nbsp;with&nbsp;the&nbsp;same&nbsp;levels&nbsp;as&nbsp;array<br>
+&nbsp;<br>
+Returns:<br>
+output1:&nbsp;array&nbsp;of&nbsp;dimensions&nbsp;array,&nbsp;levels(array)<br>
+output2:&nbsp;same&nbsp;but&nbsp;with&nbsp;dimensions&nbsp;array2,&nbsp;levels(array)</span></dd></dl>
+ <dl><dt><a name="-process_dataset"><strong>process_dataset</strong></a>(data_path='data/dataset/', steps=array(['remove_features_threshold', 'remove_rows_threshold',
+       'replace_values', 'keep_columns_list', 'impute_related_values',
+       'height_weight_alcday5_adjust', 'remove_collinear_features',
+       'impute_missing_values_distribution',
+       'impute_missing_values_median',
+       'impute_missing_values_placeholder',
+       'reorder_categorical_features', 'normalize_values',
+       'random_undersampling', 'random_oversampling',
+       'over+undersampling', 'one_hot_encoding'], dtype='&lt;U34'), out_path='data', out_prefix='clean')</dt><dd><span class="code">Process&nbsp;the&nbsp;dataset&nbsp;with&nbsp;the&nbsp;selected&nbsp;improvement&nbsp;steps<br>
+Args:<br>
+data_path:&nbsp;str,&nbsp;path&nbsp;to&nbsp;the&nbsp;dataset<br>
+steps:&nbsp;np.array&nbsp;of&nbsp;str,&nbsp;improvement&nbsp;steps<br>
+out_path:&nbsp;str,&nbsp;path&nbsp;to&nbsp;save&nbsp;the&nbsp;cleaned&nbsp;dataset<br>
+out_prefix:&nbsp;str,&nbsp;prefix&nbsp;for&nbsp;the&nbsp;cleaned&nbsp;dataset<br>
+&nbsp;<br>
+Output:<br>
+Saves&nbsp;the&nbsp;cleaned&nbsp;dataset&nbsp;in&nbsp;out_path</span></dd></dl>
+ <dl><dt><a name="-select_collinear_features"><strong>select_collinear_features</strong></a>(data, thr=0.9)</dt><dd><span class="code">Select&nbsp;collinear&nbsp;features<br>
+Args:<br>
+data:&nbsp;np.array&nbsp;of&nbsp;shape&nbsp;(n_samples,&nbsp;n_features)<br>
+thr:&nbsp;float,&nbsp;threshold&nbsp;for&nbsp;correlation<br>
+&nbsp;<br>
+Returns:<br>
+np.array:&nbsp;array&nbsp;of&nbsp;indices&nbsp;of&nbsp;collinear&nbsp;features</span></dd></dl>
+ <dl><dt><a name="-select_diverse_column"><strong>select_diverse_column</strong></a>(data, pair)</dt><dd><span class="code">Select&nbsp;the&nbsp;column&nbsp;with&nbsp;the&nbsp;least&nbsp;unique&nbsp;values<br>
+Args:<br>
+data:&nbsp;np.array&nbsp;of&nbsp;shape&nbsp;(n_samples,&nbsp;n_features)<br>
+pair:&nbsp;tuple&nbsp;of&nbsp;two&nbsp;columns&nbsp;to&nbsp;compare<br>
+&nbsp;<br>
+Returns:<br>
+int:&nbsp;the&nbsp;column&nbsp;with&nbsp;the&nbsp;least&nbsp;unique&nbsp;values</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>__warningregistry__</strong> = {'version': 4}<br>
+<strong>all_steps</strong> = array(['remove_features_threshold', 'remove_rows...ndersampling', 'one_hot_encoding'], dtype='&lt;U34')<br>
+<strong>feature_desc</strong> = {'ACTIN11_': 'Estimated Activity Intensity for First Activity', 'ACTIN21_': 'Estimated Activity Intensity for Second Activity', 'ADANXEV': 'Ever told had anxiety disorder', 'ADDEPEV2': 'Ever told had depressive disorder', 'ADDOWN': 'Days felt down, depressed or hopeless', 'ADEAT1': 'Days ate too little or too much', 'ADENERGY': 'Days were tired or had little energy', 'ADFAIL': 'Days felt like failure or let family down', 'ADMOVE': 'Days moved or spoke slowly/too fast', 'ADPLEASR': 'Days had little pleasure doing things', ...}<br>
+<strong>thresh</strong> = 10</td></tr></table>
+</body></html>

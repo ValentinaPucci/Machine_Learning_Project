@@ -1,0 +1,185 @@
+Baseline steps start
+Loading the data
+Removing columns from test and train, threshold for missing values:10%
+Baseline: Removing remaining rows missing data
+Replacing values
+Height and weight adjust
+Normalize values in 0-1 range
+Saving preprocessed datasets
+loading data
+
+evaluating with resampling method = none
+
+Logistic_it=300_bs=200_g=0.01_l=0.0001 {'n_iter': 300, 'batch_size': 200, 'n_batches': 2000, 'gamma': 0.01, 'lambda_': 0.0001, 'reg': True}
+eval model on train((204078, 139),(204078,)) and test ((51020, 139),(51020,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((204078, 139),(204078,)) and test ((51020, 139),(51020,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((204078, 139),(204078,)) and test ((51020, 139),(51020,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((204079, 139),(204079,)) and test ((51019, 139),(51019,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((204079, 139),(204079,)) and test ((51019, 139),(51019,))
+0 th iteration
+100 th iteration
+200 th iteration
+calculating metrics over 5 iteration
+Logistic_it=300_bs=200_g=0.01_l=0.0001
+  Accuracy:       0.79835
+  Specificity:    0.50000
+  Precision:      1.00000
+  Recall:         0.79835
+  F1 score:       0.88786
+  MCC:            0.00000
+  Misclass/rate:  0.20165
+
+
+results-1729525704.json
+
+Baseline done
+Improvement 0 steps start
+Loading the data
+Keeping only the columns needed
+Replacing values
+Height and weight adjust
+Normalize values in 0-1 range
+Saving preprocessed datasets
+loading data
+
+evaluating with resampling method = none
+
+Logistic_it=300_bs=200_g=0.01_l=0.0001 {'n_iter': 300, 'batch_size': 200, 'n_batches': 2000, 'gamma': 0.01, 'lambda_': 0.0001, 'reg': True}
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+calculating metrics over 5 iteration
+Logistic_it=300_bs=200_g=0.01_l=0.0001
+  Accuracy:       0.80436
+  Specificity:    0.50000
+  Precision:      1.00000
+  Recall:         0.80436
+  F1 score:       0.89156
+  MCC:            0.00000
+  Misclass/rate:  0.19564
+
+
+results-1729526028.json
+
+Improvement 0 steps done
+Improvement 1 steps start
+Loading the data
+Keeping only the columns needed
+Replacing values
+Height and weight adjust
+Normalize values in 0-1 range
+Saving preprocessed datasets
+loading data
+
+evaluating with resampling method = none
+
+Logistic_it=300_bs=200_g=0.01_l=0.0001 {'n_iter': 300, 'batch_size': 200, 'n_batches': 2000, 'gamma': 0.01, 'lambda_': 0.0001, 'reg': True}
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+calculating metrics over 5 iteration
+Logistic_it=300_bs=200_g=0.01_l=0.0001
+  Accuracy:       0.80584
+  Specificity:    0.50000
+  Precision:      1.00000
+  Recall:         0.80584
+  F1 score:       0.89248
+  MCC:            0.00000
+  Misclass/rate:  0.19416
+
+
+results-1729526357.json
+
+Improvement 1 steps done
+Improvement 11 steps start
+Loading the data
+Keeping only the columns needed
+Replacing values
+Height and weight adjust
+Normalize values in 0-1 range
+Saving preprocessed datasets
+loading data
+
+evaluating with resampling method = none
+
+Logistic_it=300_bs=200_g=0.01_l=0.0001 {'n_iter': 300, 'batch_size': 200, 'n_batches': 2000, 'gamma': 0.01, 'lambda_': 0.0001, 'reg': True}
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+eval model on train((262508, 125),(262508,)) and test ((65627, 125),(65627,))
+0 th iteration
+100 th iteration
+200 th iteration
+calculating metrics over 5 iteration
+Logistic_it=300_bs=200_g=0.01_l=0.0001
+  Accuracy:       0.80686
+  Specificity:    0.50000
+  Precision:      1.00000
+  Recall:         0.80686
+  F1 score:       0.89310
+  MCC:            0.00000
+  Misclass/rate:  0.19314
+
+
+results-1729526684.json
+
+Improvement 11 steps done

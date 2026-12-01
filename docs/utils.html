@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module utils</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">utils</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/utils.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/utils.py</a></td></tr></table>
+    <p><span class="code">utlis,&nbsp;functions&nbsp;implemented&nbsp;in&nbsp;this&nbsp;file:<br>
+#&nbsp;ensure_path&nbsp;:&nbsp;makes&nbsp;sure&nbsp;that&nbsp;the&nbsp;directory&nbsp;exists,&nbsp;if&nbsp;not&nbsp;it&nbsp;creates&nbsp;it.<br>
+#&nbsp;clean_data_loading&nbsp;:&nbsp;load&nbsp;clean&nbsp;data&nbsp;from&nbsp;csv&nbsp;files<br>
+#&nbsp;batch_iter&nbsp;:&nbsp;iterate&nbsp;over&nbsp;the&nbsp;data&nbsp;in&nbsp;batches<br>
+#&nbsp;logistic_sgd&nbsp;:&nbsp;logistic&nbsp;regression&nbsp;using&nbsp;stochastic&nbsp;gradient&nbsp;descent<br>
+#&nbsp;compute_gradient_log&nbsp;:&nbsp;compute&nbsp;the&nbsp;gradient&nbsp;for&nbsp;logistic&nbsp;regression&nbsp;(regularized)<br>
+#&nbsp;compute_loss_log&nbsp;:&nbsp;compute&nbsp;the&nbsp;logistic&nbsp;loss&nbsp;y&nbsp;in[0,&nbsp;1]<br>
+#&nbsp;sigmoid&nbsp;:&nbsp;sigmoid&nbsp;function<br>
+#&nbsp;compute_mse&nbsp;:&nbsp;compute&nbsp;the&nbsp;mean&nbsp;squared&nbsp;error<br>
+#&nbsp;build_poly&nbsp;:&nbsp;build&nbsp;polynomial&nbsp;features<br>
+#</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"><a href="os.html">os</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-batch_iter"><strong>batch_iter</strong></a>(y_1, tx_1, y_0, tx_0, batch_size=1, num_batches=1, shuffle=True, proportion=1)</dt><dd><span class="code">Yield&nbsp;batches&nbsp;of&nbsp;data&nbsp;points&nbsp;and&nbsp;labels,&nbsp;balanced&nbsp;for&nbsp;the&nbsp;two&nbsp;classes.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y_1:&nbsp;labels&nbsp;of&nbsp;class&nbsp;1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx_1:&nbsp;data&nbsp;points&nbsp;of&nbsp;class&nbsp;1<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y_0:&nbsp;labels&nbsp;of&nbsp;class&nbsp;0<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx_0:&nbsp;data&nbsp;points&nbsp;of&nbsp;class&nbsp;0<br>
+&nbsp;&nbsp;&nbsp;&nbsp;batch_size:&nbsp;size&nbsp;of&nbsp;the&nbsp;batch<br>
+&nbsp;&nbsp;&nbsp;&nbsp;num_batches:&nbsp;number&nbsp;of&nbsp;batches&nbsp;to&nbsp;yield<br>
+&nbsp;&nbsp;&nbsp;&nbsp;shuffle:&nbsp;whether&nbsp;to&nbsp;shuffle&nbsp;the&nbsp;data&nbsp;before&nbsp;creating&nbsp;the&nbsp;batches<br>
+&nbsp;&nbsp;&nbsp;&nbsp;proportion:&nbsp;proportion&nbsp;of&nbsp;class&nbsp;1&nbsp;in&nbsp;the&nbsp;batch,&nbsp;default&nbsp;is&nbsp;1&nbsp;meaning<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;equal&nbsp;number&nbsp;of&nbsp;class&nbsp;0&nbsp;and&nbsp;1.&nbsp;Proportion&nbsp;&lt;&nbsp;1&nbsp;will&nbsp;result&nbsp;in<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;more&nbsp;class&nbsp;0&nbsp;data&nbsp;points&nbsp;in&nbsp;the&nbsp;batch.<br>
+&nbsp;<br>
+Example&nbsp;usage:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;for&nbsp;minibatch_y,&nbsp;minibatch_tx&nbsp;in&nbsp;<a href="#-batch_iter">batch_iter</a>(y_1,&nbsp;tx_1,&nbsp;y_0,&nbsp;tx_0,&nbsp;batch_size=300,&nbsp;num_batches=1000):<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;do_something(minibatch_y,&nbsp;minibatch_tx)</span></dd></dl>
+ <dl><dt><a name="-build_poly"><strong>build_poly</strong></a>(x, degree, include_bias=False)</dt><dd><span class="code">Build&nbsp;polynomial,&nbsp;without&nbsp;constant&nbsp;term&nbsp;(degree&nbsp;0)</span></dd></dl>
+ <dl><dt><a name="-clean_data_loading"><strong>clean_data_loading</strong></a>()</dt><dd><span class="code">Load&nbsp;clean&nbsp;data&nbsp;from&nbsp;csv&nbsp;files<br>
+Returns:<br>
+x_train:&nbsp;numpy&nbsp;array,&nbsp;training&nbsp;data<br>
+x_test:&nbsp;numpy&nbsp;array,&nbsp;test&nbsp;data<br>
+y_train:&nbsp;numpy&nbsp;array,&nbsp;training&nbsp;labels<br>
+train_ids:&nbsp;numpy&nbsp;array,&nbsp;training&nbsp;ids</span></dd></dl>
+ <dl><dt><a name="-compute_gradient_log"><strong>compute_gradient_log</strong></a>(y, tx, w, reg=False, lambda_=1e-06)</dt></dl>
+ <dl><dt><a name="-compute_loss_log"><strong>compute_loss_log</strong></a>(y, tx, w)</dt></dl>
+ <dl><dt><a name="-compute_mse"><strong>compute_mse</strong></a>(y, tx, w)</dt><dd><span class="code">Compute&nbsp;the&nbsp;mean&nbsp;squared&nbsp;error.</span></dd></dl>
+ <dl><dt><a name="-ensure_path"><strong>ensure_path</strong></a>(dir)</dt></dl>
+ <dl><dt><a name="-logistic_sgd"><strong>logistic_sgd</strong></a>(y, tx, initial_w, max_iters, gamma, batch_size, num_batches, reg=True, lambda_=1e-06)</dt><dd><span class="code">Logistic&nbsp;regression&nbsp;using&nbsp;stochastic&nbsp;gradient&nbsp;descent.<br>
+Args:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;y:&nbsp;labels<br>
+&nbsp;&nbsp;&nbsp;&nbsp;tx:&nbsp;data&nbsp;points<br>
+&nbsp;&nbsp;&nbsp;&nbsp;initial_w:&nbsp;initial&nbsp;weights<br>
+&nbsp;&nbsp;&nbsp;&nbsp;max_iters:&nbsp;maximum&nbsp;number&nbsp;of&nbsp;iterations<br>
+&nbsp;&nbsp;&nbsp;&nbsp;gamma:&nbsp;learning&nbsp;rate<br>
+Returns:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;w:&nbsp;weights<br>
+&nbsp;&nbsp;&nbsp;&nbsp;loss:&nbsp;loss</span></dd></dl>
+ <dl><dt><a name="-sigmoid"><strong>sigmoid</strong></a>(x)</dt></dl>
+</td></tr></table>
+</body></html>

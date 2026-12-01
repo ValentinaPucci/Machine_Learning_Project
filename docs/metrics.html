@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module metrics</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">metrics</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/metrics.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/metrics.py</a></td></tr></table>
+    <p><span class="code">Generate&nbsp;metrics&nbsp;for&nbsp;classification</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-calculate_mcc"><strong>calculate_mcc</strong></a>(tp, fp, tn, fn)</dt><dd><span class="code">Caluculate&nbsp;Matthews&nbsp;Correlation&nbsp;Coefficient<br>
+Args:<br>
+tp:&nbsp;int,&nbsp;true&nbsp;positive<br>
+fp:&nbsp;int,&nbsp;false&nbsp;positive<br>
+tn:&nbsp;int,&nbsp;true&nbsp;negative<br>
+fn:&nbsp;int,&nbsp;false&nbsp;negative<br>
+&nbsp;<br>
+Return:<br>
+mcc:&nbsp;float</span></dd></dl>
+ <dl><dt><a name="-classification_metric"><strong>classification_metric</strong></a>(y_pred, y_true)</dt><dd><span class="code">Calculate&nbsp;classification&nbsp;metrics<br>
+Args:<br>
+y_pred:&nbsp;numpy&nbsp;array,&nbsp;predicted&nbsp;values<br>
+y_true:&nbsp;numpy&nbsp;array,&nbsp;true&nbsp;values<br>
+Return:<br>
+dictionary:&nbsp;containing<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TP:&nbsp;int,&nbsp;true&nbsp;positive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;TN:&nbsp;int,&nbsp;true&nbsp;negative<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FP:&nbsp;int,&nbsp;false&nbsp;positive<br>
+&nbsp;&nbsp;&nbsp;&nbsp;FN:&nbsp;int,&nbsp;false&nbsp;negative<br>
+&nbsp;&nbsp;&nbsp;&nbsp;accuracy:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;specificity:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;precision:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;recall:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;f1_score:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;mcc:&nbsp;float<br>
+&nbsp;&nbsp;&nbsp;&nbsp;misc_rate:&nbsp;float</span></dd></dl>
+ <dl><dt><a name="-create_dict"><strong>create_dict</strong></a>(**kwargs)</dt><dd><span class="code">Create&nbsp;a&nbsp;dictionary&nbsp;from&nbsp;keyword&nbsp;arguments</span></dd></dl>
+ <dl><dt><a name="-pretty_print"><strong>pretty_print</strong></a>(data, indent=4)</dt><dd><span class="code">Pretty&nbsp;print,&nbsp;helper&nbsp;function</span></dd></dl>
+</td></tr></table><p>
+<table class="section">
+<tr class="decor data-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Data</strong></td></tr>
+    
+<tr><td class="decor data-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><strong>EPS</strong> = 1e-15</td></tr></table>
+</body></html>

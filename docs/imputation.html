@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module imputation</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">imputation</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/imputation.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/imputation.py</a></td></tr></table>
+    <p><span class="code">Imputation&nbsp;strategies&nbsp;for&nbsp;missing&nbsp;values</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-constant_imputation"><strong>constant_imputation</strong></a>(data, fill_value)</dt><dd><span class="code">Args:<br>
+data:&nbsp;numpy&nbsp;array,&nbsp;dataset&nbsp;to&nbsp;impute<br>
+fill_value:&nbsp;int,&nbsp;float,&nbsp;value&nbsp;to&nbsp;replace&nbsp;NaN<br>
+&nbsp;<br>
+Return:<br>
+data:&nbsp;numpy&nbsp;array</span></dd></dl>
+ <dl><dt><a name="-impute"><strong>impute</strong></a>(data, imputation_strategy)</dt><dd><span class="code">data:<br>
+&nbsp;&nbsp;&nbsp;&nbsp;the&nbsp;training&nbsp;set&nbsp;contains&nbsp;NaN<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;we&nbsp;can&nbsp;decide&nbsp;to&nbsp;set&nbsp;NaN&nbsp;to<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;constant&nbsp;value<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;'mean'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;'mode'<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-&nbsp;'distribution'<br>
+Args:<br>
+data:&nbsp;numpy&nbsp;array,&nbsp;dataset&nbsp;to&nbsp;impute<br>
+imputation&nbsp;strategy:&nbsp;string,&nbsp;one&nbsp;of&nbsp;the&nbsp;above<br>
+Return:<br>
+data:&nbsp;numpy&nbsp;array</span></dd></dl>
+ <dl><dt><a name="-impute_from_dist"><strong>impute_from_dist</strong></a>(array)</dt><dd><span class="code">Returns&nbsp;a&nbsp;copy&nbsp;of&nbsp;the&nbsp;array,&nbsp;with&nbsp;nan&nbsp;filled&nbsp;with&nbsp;values&nbsp;from&nbsp;original&nbsp;array,&nbsp;sampled&nbsp;with<br>
+their&nbsp;respective&nbsp;relative&nbsp;frequency<br>
+Args:<br>
+array:&nbsp;numpy&nbsp;array,&nbsp;array&nbsp;to&nbsp;impute<br>
+&nbsp;<br>
+Return:<br>
+out:&nbsp;numpy&nbsp;array</span></dd></dl>
+ <dl><dt><a name="-mean_imputation"><strong>mean_imputation</strong></a>(data)</dt><dd><span class="code">Args:<br>
+data:&nbsp;numpy&nbsp;array,&nbsp;dataset&nbsp;to&nbsp;impute<br>
+fill_value:&nbsp;int,&nbsp;float,&nbsp;value&nbsp;to&nbsp;replace&nbsp;NaN<br>
+&nbsp;<br>
+Return:<br>
+data:&nbsp;numpy&nbsp;array</span></dd></dl>
+ <dl><dt><a name="-median_imputation"><strong>median_imputation</strong></a>(data)</dt><dd><span class="code">Args:<br>
+data:&nbsp;numpy&nbsp;array,&nbsp;dataset&nbsp;to&nbsp;impute<br>
+Return:<br>
+data:&nbsp;numpy&nbsp;array</span></dd></dl>
+ <dl><dt><a name="-mode"><strong>mode</strong></a>(x)</dt><dd><span class="code">retunrs&nbsp;the&nbsp;mode&nbsp;of&nbsp;the&nbsp;array&nbsp;x<br>
+Args:<br>
+&nbsp;<br>
+x:&nbsp;numpy&nbsp;array,&nbsp;array&nbsp;to&nbsp;find&nbsp;mode<br>
+&nbsp;<br>
+Return:<br>
+mode:&nbsp;int,&nbsp;float,&nbsp;mode&nbsp;of&nbsp;the&nbsp;array</span></dd></dl>
+ <dl><dt><a name="-mode_imputation"><strong>mode_imputation</strong></a>(data)</dt><dd><span class="code">Args:<br>
+data:&nbsp;numpy&nbsp;array,&nbsp;dataset&nbsp;to&nbsp;impute<br>
+&nbsp;<br>
+Return:<br>
+data:&nbsp;numpy&nbsp;array</span></dd></dl>
+</td></tr></table>
+</body></html>

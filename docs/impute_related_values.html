@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python: module impute_related_values</title>
+</head><body>
+
+<table class="heading">
+<tr class="heading-text decor">
+<td class="title">&nbsp;<br><strong class="title">impute_related_values</strong></td>
+<td class="extra"><a href=".">index</a><br><a href="file:/home/leonardo/lavoro/ml-project-1-caffeinecrew/impute_related_values.py">/home/leonardo/lavoro/ml-project-1-caffeinecrew/impute_related_values.py</a></td></tr></table>
+    <p><span class="code">This&nbsp;script&nbsp;imputes&nbsp;values&nbsp;for&nbsp;new&nbsp;columns&nbsp;manually&nbsp;added</span></p>
+<p>
+<table class="section">
+<tr class="decor pkg-content-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Modules</strong></td></tr>
+    
+<tr><td class="decor pkg-content-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><table><tr><td class="multicolumn"><a href="numpy.html">numpy</a><br>
+</td><td class="multicolumn"></td><td class="multicolumn"></td><td class="multicolumn"></td></tr></table></td></tr></table><p>
+<table class="section">
+<tr class="decor functions-decor heading-text">
+<td class="section-title" colspan=3>&nbsp;<br><strong class="bigsection">Functions</strong></td></tr>
+    
+<tr><td class="decor functions-decor"><span class="code">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></td><td>&nbsp;</td>
+<td class="singlecolumn"><dl><dt><a name="-impute_related_values"><strong>impute_related_values</strong></a>(x_train, x_test, colnames)</dt><dd><span class="code">Impute&nbsp;values&nbsp;for&nbsp;new&nbsp;columns&nbsp;manually&nbsp;added<br>
+Args:<br>
+x_train:&nbsp;numpy&nbsp;array,&nbsp;training&nbsp;dataset<br>
+x_test:&nbsp;numpy&nbsp;array,&nbsp;test&nbsp;dataset<br>
+colnames:&nbsp;colnames<br>
+Returns:<br>
+x_train:&nbsp;numpy&nbsp;array<br>
+x_test&nbsp;:&nbsp;numpy&nbsp;array<br>
+colnames:&nbsp;numpy&nbsp;array<br>
+"SMOKEDAY2",&nbsp;#&nbsp;BLANK&nbsp;if&nbsp;"SMOKE100"&nbsp;=&nbsp;2,&nbsp;value&nbsp;to&nbsp;impute&nbsp;=&nbsp;0<br>
+"PREGNANT",&nbsp;#BLANK&nbsp;if&nbsp;"SEX"&nbsp;=&nbsp;1&nbsp;or&nbsp;"AGE"&nbsp;&gt;&nbsp;44,&nbsp;value&nbsp;to&nbsp;impute&nbsp;=&nbsp;0<br>
+"_FLSHOT6",&nbsp;#&nbsp;BLANK&nbsp;if&nbsp;"AGE"&nbsp;&lt;&nbsp;65,&nbsp;value&nbsp;to&nbsp;impute&nbsp;=&nbsp;0<br>
+"_RFCHOL",&nbsp;#&nbsp;BLANK&nbsp;if&nbsp;"BLOODCHO"&nbsp;=&nbsp;2,7,9,&nbsp;value&nbsp;to&nbsp;impute&nbsp;=&nbsp;0<br>
+"POORHLTH",&nbsp;#&nbsp;BLANK&nbsp;not&nbsp;asked&nbsp;PHYSHLTH&nbsp;=&nbsp;88&nbsp;and&nbsp;MENTHLTH&nbsp;=&nbsp;88,&nbsp;value&nbsp;to&nbsp;impute&nbsp;=&nbsp;0<br>
+"MAXDRNKS",&nbsp;#&nbsp;BLANK&nbsp;not&nbsp;asked&nbsp;ALCDAY5&nbsp;=&nbsp;888,&nbsp;777,&nbsp;or&nbsp;999,&nbsp;value&nbsp;to&nbsp;impute&nbsp;=&nbsp;0<br>
+"CIMEMLOS",&nbsp;#&nbsp;BLANK&nbsp;not&nbsp;asked&nbsp;AGE&nbsp;&lt;&nbsp;45,&nbsp;value&nbsp;to&nbsp;impute&nbsp;=&nbsp;0</span></dd></dl>
+</td></tr></table>
+</body></html>
